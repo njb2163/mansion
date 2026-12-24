@@ -19,7 +19,7 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: 
 header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 6px 16px; }
 h1, h2 { font-family: "Berkshire Swash", "Snell Roundhand", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; }
 h1 { font-size: 27px; grid-column: 2; white-space: nowrap; } h2 { font-size: 30px; }
-#back { justify-self: start; } nav { grid-column: 3; justify-self: end; display: flex; gap: 6px; }
+#house { grid-column: 1; justify-self: start; display: flex; gap: 6px; } nav { grid-column: 3; justify-self: end; display: flex; gap: 6px; }
 button { font: inherit; color: var(--paper); background: none; border: 1px solid #e2b35488; border-radius: 4px; padding: 5px 13px; min-height: 38px; cursor: pointer; white-space: nowrap; }
 button:hover { background: #e2b35422; } button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 main { display: grid; place-items: center; background: var(--deep); overflow: hidden; }
@@ -53,14 +53,14 @@ button.main { background: var(--wine); color: var(--paper); border: 0; padding: 
 #reveal { width: min(860px, 95vw); } #beat { min-height: 460px; display: grid; grid-template-rows: 1fr auto; padding: 26px 34px 8px; } #beatArt { display: flex; justify-content: center; align-items: center; gap: 18px; } #beatArt img { max-width: 100%; width: 260px; aspect-ratio: 5/4; object-fit: cover; border: 7px solid #fffdf4; box-shadow: 0 8px 20px #0007; animation: rise .5s backwards; } #beatArt img:nth-child(odd) { rotate: -2deg; } #beatArt img:nth-child(even) { rotate: 2deg; animation-delay: .18s; } #beatArt img:nth-child(3) { animation-delay: .36s; } #beatArt img.face { aspect-ratio: 4/5; width: 250px; } #beatText { font-size: 23px; line-height: 1.42; margin: 22px auto 0; max-width: 34em; }
 #verdict { width: min(700px, 94vw); overflow: auto; } #verdict h2, #verdictText { margin: 0 38px; } #verdictText p { margin: 12px 0; } #stamp { font: 400 58px/1 "Berkshire Swash", Georgia, serif; color: var(--wine); border: 5px solid; border-radius: 8px; width: max-content; padding: 6px 26px 12px; margin: 40px auto 26px; rotate: -5deg; animation: stamp .45s cubic-bezier(.3, 1.5, .6, 1) .35s backwards; } #stamp.solved { color: #1d6b46; } @keyframes stamp { from { opacity: 0; scale: 2.6; } }
 table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { font-weight: 400; text-align: left; padding: 0 8px 0 0; white-space: nowrap; } thead th { text-align: center; padding: 0 3px 3px; font-size: 14px; } tbody th { width: 104px; } td { padding: 0; } td button { width: 74px; height: 30px; min-height: 0; padding: 0; border-radius: 0; margin: 0 -1px -1px 0; font-size: 17px; line-height: 1; } td .yes { background: #1d6b46; color: #fff; } td .no { color: var(--wine); } td .maybe { background: #e2b35466; }
-@media (max-width: 900px) and (min-height: 501px) { :root { --verse: 210px; } #stage { width: max(100vw, 820px); } header { grid-template-columns: 1fr auto; padding: 6px 10px; } h1 { grid-column: 1; grid-row: 1; font-size: 22px; } #back { grid-row: 1; grid-column: 2; justify-self: end; } nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; } nav button { flex: 1; } nav button, #back { font-size: 15px; padding: 4px 9px; } #verse .poem { grid-template-columns: 1fr; font-size: 16px; line-height: 1.6; } #card[open], #intro[open] { grid-template-columns: 1fr; } #intro img { max-height: 34vh; object-position: 50% 20%; } #card, #intro { overflow: auto; } #tabs { padding: 8px 8px 0; } #tabs button { font-size: 16px; padding: 6px 9px; } #notes > [role=tabpanel] { padding: 16px; } #facts .cols { columns: 1; } .guest { grid-template-columns: 90px 1fr; } .guest img { width: 90px; } #pickWho button { min-width: 40%; } #beat { min-height: 60vh; padding: 18px; } #beatArt img, #beatArt img.face { width: 44%; } #beatText { font-size: 19px; } #stamp { font-size: 42px; } td button { width: 52px; } thead th { font-size: 12px; max-width: 52px; white-space: normal; } tbody th { width: 84px; } }
+@media (max-width: 900px) and (min-height: 501px) { :root { --verse: 210px; } #stage { width: max(100vw, 820px); } #verse .poem { grid-template-columns: 1fr; font-size: 16px; line-height: 1.6; } #card[open], #intro[open] { grid-template-columns: 1fr; } #intro img { max-height: 34vh; object-position: 50% 20%; } #card, #intro { overflow: auto; } #tabs { padding: 8px 8px 0; } #tabs button { font-size: 16px; padding: 6px 9px; } #notes > [role=tabpanel] { padding: 16px; } #facts .cols { columns: 1; } .guest { grid-template-columns: 90px 1fr; } .guest img { width: 90px; } #pickWho button { min-width: 40%; } #beat { min-height: 60vh; padding: 18px; } #beatArt img, #beatArt img.face { width: 44%; } #beatText { font-size: 19px; } #stamp { font-size: 42px; } td button { width: 52px; } thead th { font-size: 12px; max-width: 52px; white-space: normal; } tbody th { width: 84px; } }
 @media (max-width: 900px) and (min-height: 501px) { #intro > div { min-height: 0; padding: 20px; } #intro #begin { margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 
 #grids { display: flex; flex-wrap: wrap; gap: 14px 40px; } #grids table { table-layout: fixed; width: auto; } #grids thead th { width: 74px; max-width: 74px; white-space: normal; vertical-align: bottom; line-height: 1.1; padding: 0 2px 4px; } #grids thead td, #grids tbody th { width: 112px; }
 @media (max-width: 900px) and (min-height: 501px) { #notes #tabs { flex-wrap: wrap; gap: 0; } #tabs button { font-size: 15px; padding: 5px 7px; min-height: 34px; } }
 
-#cases { justify-self: start; grid-column: 1; }
+@media (max-width: 1040px) and (min-height: 501px) { header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 6px 10px; } header h1 { order: -1; flex: 1 0 100%; text-align: center; font-size: 22px; } header button { font-size: 15px; padding: 4px 9px; } }
 #shelf { position: fixed; inset: 0; z-index: 9; overflow: auto; background: radial-gradient(ellipse at 50% 35%, #1a4c3c, var(--leather) 45%, var(--deep)); display: flex; flex-direction: column; align-items: center; padding: 7vh 24px 40px; text-align: center; }
 #shelf h1 { font-size: clamp(38px, 6vw, 64px); color: var(--brass); white-space: normal; } #shelf > p { margin: 12px 0 5vh; font-size: 20px; max-width: 40em; text-wrap: balance; }
 #files { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px; }
@@ -68,7 +68,7 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
 .file img { width: 100%; aspect-ratio: 5/5.4; object-fit: cover; object-position: 50% 15%; border-radius: 2px; } .file b { font: 400 27px/1.1 "Berkshire Swash", Georgia, serif; } .file span { font-size: 17px; line-height: 1.35; }
 .file em { position: absolute; top: 30px; right: 12px; rotate: 7deg; font: 400 24px/1 "Berkshire Swash", Georgia, serif; border: 3px solid; border-radius: 5px; padding: 4px 12px 7px; background: #efe3c3e0; color: var(--wine); } .file em.solved { color: #1d6b46; } .file em.open { color: #6b4a14; font-size: 19px; }
 #pickExtra p { margin: -4px 0 6px; }
-@media (max-width: 900px) and (min-height: 501px) { #cases { grid-column: 2; grid-row: 1; justify-self: end; font-size: 15px; padding: 4px 9px; } #shelf { padding-top: 32px; } }
+@media (max-width: 900px) and (min-height: 501px) { #shelf { padding-top: 32px; } }
 #pickWho button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; }
 #pickExtra div { display: grid; grid-template-columns: repeat(3, 1fr); } #pickExtra button { min-width: 0; }
 #charge { background-clip: padding-box; } #charge footer { position: sticky; bottom: 0; background: inherit; box-shadow: 0 -10px 14px -12px #0007; margin-top: 12px; padding-top: 14px; }
@@ -102,8 +102,8 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
   main { grid-area: 1 / 1; } header { grid-area: 1 / 2; } #verse { grid-area: 2 / 1 / 3 / 3; }
   #stage { width: min(100vw - var(--side), (100dvh - var(--verse)) * 16 / 9); } #scroller { overflow: hidden; touch-action: none; }
   header { width: calc(100vw - min(100vw - var(--side), (100dvh - var(--verse)) * 16 / 9)); max-width: 190px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; padding: 6px 8px; }
-  h1 { font-size: 18px; } header h1 { white-space: normal; text-align: center; order: -1; margin-bottom: 2px; } h2 { font-size: 23px; } header nav { flex-direction: column; justify-self: auto; gap: 7px; } #sound { display: none; }
-  header button { white-space: normal; font-size: 14.5px; line-height: 1.1; padding: 4px 6px; min-height: 38px; } #back, #cases { justify-self: auto; }
+  h1 { font-size: 18px; } header h1 { white-space: normal; text-align: center; order: -1; margin-bottom: 2px; } h2 { font-size: 23px; } header nav, #house { flex-direction: column; justify-self: auto; gap: 7px; } :root:has(#stage.search) :is(#prefs, #restart) { display: none; }
+  header button { white-space: normal; font-size: 14.5px; line-height: 1.1; padding: 4px 6px; min-height: 38px; }
   #labels button { font-size: 13px; padding: 3px 8px; } #labels button::after { content: ''; position: absolute; inset: -9px -6px; }
   #verse { padding: 3px 10px; border-top-width: 1px; overflow: hidden; } #verse p { font-size: 17px; line-height: 1.3; } #verse .poem { font-size: clamp(12px, 2.15vw, 16px); line-height: 1.38; column-gap: clamp(14px, 4vw, 44px); }
   #toast { bottom: calc(var(--verse) + 8px); font-size: 15px; padding: 5px 14px; }
@@ -132,7 +132,7 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
   #shelf h1 { font-size: 26px; } #shelf > p { margin: 0 0 6px; } #menu { margin-bottom: 8px; }
   .file { grid-template: auto 1fr / 38% minmax(0, 1fr); column-gap: 9px; text-align: left; } .file img { grid-row: 1 / 3; height: 122px; min-height: 0; object-position: 50% 15%; } .file b { font-size: 16px; } .file span { font-size: 12.5px; } .file em, .file em.open { top: auto; bottom: 13px; right: auto; left: 22px; font-size: 14px; }
   #intro[open] { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } #intro > div { padding: 9px 16px 0; } #intro h2 { font-size: 20px; } #intro p { font-size: 14px; line-height: 1.28; margin: 4px 0; } #intro #begin { margin-bottom: 9px; bottom: 9px; min-height: 32px; padding: 3px 16px; box-shadow: 0 0 0 6px var(--paper); }
-  header { gap: 5px; padding: 3px 8px; } header nav { gap: 5px; } header h1 { font-size: 16px; } header button { min-height: 33px; padding: 2px 6px; font-size: 14px; }
+  header { gap: 5px; padding: 3px 8px; } header nav, #house { gap: 5px; } header h1 { font-size: 16px; } header button { min-height: 33px; padding: 2px 6px; font-size: 14px; }
 }
 @media (max-height: 500px) and (orientation: landscape) { html, body { touch-action: pan-x pan-y; } } .shell, .shell body { touch-action: none; }
 #help section { break-inside: avoid; }
@@ -160,14 +160,17 @@ if (self === top && location.search !== '?play' && location.protocol !== 'file:'
   <div id="files"><p>Opening the house… If this message stays, this viewer is blocking the game. Open the page in Chrome or Safari instead.</p></div>
 </section>
 <header>
-  <button id="cases">Main menu</button>
-  <button id="back" hidden>Back to the mansion</button>
+  <div id="house">
+    <button id="cases">Main Menu</button>
+    <button id="back" hidden>Back to the Mansion</button>
+    <button id="prefs">Settings</button>
+    <button id="restart">Restart Case</button>
+  </div>
   <h1 id="place"></h1>
   <nav>
     <button id="hint" hidden>Hint</button>
     <button id="book">Notebook <span id="count"></span></button>
     <button id="accuse">Accuse</button>
-    <button id="sound" aria-pressed="true">Sound on</button>
   </nav>
 </header>
 <main>
@@ -217,8 +220,8 @@ if (self === top && location.search !== '?play' && location.protocol !== 'file:'
     <label for="volume">Sound <output id="volumeNow" for="volume"></output></label>
     <input id="volume" type="range" min="0" max="100" step="5">
     <p class="touch">No sound? Check that your phone isn’t on silent.</p>
-    <div class="incase"><button id="toMenu">Back to main menu</button><p>Your progress in this case is saved.</p></div>
-    <div class="incase"><button id="reset">Restart this case</button><p>Go back to the beginning and play it fresh.</p></div>
+    <div class="incase"><button id="toMenu">Back to Main Menu</button><p>Your progress in this case is saved.</p></div>
+    <div class="incase"><button id="reset">Restart Case</button><p>Go back to the beginning and play it fresh.</p></div>
   </div>
   <footer><button id="notesClose" class="main" autofocus>Close notebook</button></footer>
 </dialog>
@@ -327,7 +330,6 @@ window.Sound = (() => {
     finale: safe(() => { [440, 523.3, 659.3, 880, 1046.5, 1318.5, 1760].forEach((f, i) => celesta(f, i * .13, .11, -.5 + i * .16)); [220, 329.6, 440, 554.4].forEach(f => tone(f, 1, 3.5, .06, 'triangle', { attack: .3 })); }),
     gavel: safe(() => { for (const t of [0, .42]) { tone(120, t, .3, .6, 'triangle', { to: 60 }); hiss(t, .07, .6, 600, 1); } }),
     stamp: safe(() => { tone(90, .38, .3, .6, 'sine', { to: 45 }); hiss(.38, .09, .5, 700, .8); }),
-    toggle() { if (on && level) on = false; else { on = true; level ||= 100; } remember(); return on; },
     // 0 to 100. With no number it only reports.
     level(v) { if (v !== undefined) { level = v; on = v > 0; remember(); } return on ? level : 0; },
     get state() { return ac?.state; },
@@ -342,9 +344,9 @@ window.Sound = (() => {
   const show = tab => { for (const b of tabs) { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.hidden = !shared.includes(b.dataset.tab); $(b.dataset.tab).hidden = !on; } for (const e of document.querySelectorAll('.incase')) e.hidden = true; $('notesClose').textContent = 'Close'; if (!$('notes').open) $('notes').showModal(); $(tab).scrollTop = 0; };
   $('menuHelp').onclick = () => show('help'); $('menuSettings').onclick = () => show('settings');
   $('tabs').onclick = e => { if (e.target.dataset.tab) show(e.target.dataset.tab); }; $('notesClose').onclick = () => $('notes').close();
-  const paint = () => { const v = Sound.level(); $('volume').value = v; $('volumeNow').textContent = v ? v + '%' : 'off'; $('volume').style.setProperty('--at', v + '%'); $('sound').textContent = v ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', v > 0); };
+  const paint = () => { const v = Sound.level(); $('volume').value = v; $('volumeNow').textContent = v ? v + '%' : 'off'; $('volume').style.setProperty('--at', v + '%'); };
   $('volume').oninput = e => { Sound.start(); Sound.level(+e.target.value); paint(); }; $('volume').onchange = () => Sound.tick();
-  $('sound').onclick = () => { Sound.toggle(); paint(); }; $('toMenu').onclick = () => location.reload(); paint();
+  $('toMenu').onclick = () => location.reload(); paint();
   // The game takes the notebook over once a case is open.
   window.openBook = () => { for (const b of tabs) b.hidden = false; for (const e of document.querySelectorAll('.incase')) e.hidden = false; $('notesClose').textContent = 'Close notebook'; };
 }
@@ -430,7 +432,9 @@ addEventListener('resize', () => { if ($('intro').open) turn(); });
 $('intro').addEventListener('close', () => { save.met = true; keep(); Sound.start(); Sound.page(); notes('guests'); });
 $('cardClose').onclick = () => $('card').close(); $('notesClose').onclick = () => { Sound.page(); $('notes').close(); };
 $('book').onclick = () => { Sound.page(); notes(); };
-$('reset').onclick = () => { Sound.page(); $('sure').showModal(); }; $('sureNo').onclick = () => $('sure').close();
+// The Settings button leaves the notebook's own place alone, so Notebook still opens where it was.
+$('prefs').onclick = () => { const was = tab; Sound.page(); notes('settings'); $('notes').addEventListener('close', () => { if (tab === 'settings') tab = was; }, { once: true }); };
+$('reset').onclick = $('restart').onclick = () => { Sound.page(); $('sure').showModal(); }; $('sureNo').onclick = () => $('sure').close();
 $('sureYes').onclick = () => { save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; keep(); try { sessionStorage.setItem('mansion-restart', C.id); } catch {} location.reload(); };
 addEventListener('pointerdown', () => { if (!$('intro').open) Sound.start(); }, { once: true });
 let tab = 'guests';
