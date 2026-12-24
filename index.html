@@ -136,6 +136,8 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
 }
 @media (max-height: 500px) and (orientation: landscape) { html, body { touch-action: pan-x pan-y; } } .shell, .shell body { touch-action: none; }
 #help section { break-inside: avoid; }
+#sure { width: min(430px, 100vw - 24px); padding: 24px 28px; } #sure p { margin: 10px 0 20px; } #sure footer { display: flex; justify-content: space-between; gap: 12px; }
+@media (max-height: 500px) and (orientation: landscape) { #sure { padding: 16px 20px; } #sure p { margin: 6px 0 14px; } }
 </style>
 </head>
 <body>
@@ -216,9 +218,15 @@ if (self === top && location.search !== '?play' && location.protocol !== 'file:'
     <input id="volume" type="range" min="0" max="100" step="5">
     <p class="touch">No sound? Check that your phone isn’t on silent.</p>
     <div class="incase"><button id="toMenu">Back to main menu</button><p>Your progress in this case is saved.</p></div>
-    <div class="incase"><button id="reset">Start this case again</button><p>This erases everything you’ve found and marked in this case.</p></div>
+    <div class="incase"><button id="reset">Restart this case</button><p>Go back to the beginning and play it fresh.</p></div>
   </div>
   <footer><button id="notesClose" class="main" autofocus>Close notebook</button></footer>
+</dialog>
+
+<dialog id="sure" aria-labelledby="sureTitle">
+  <h2 id="sureTitle">Are you sure?</h2>
+  <p>Everything you’ve found, marked and accused in this case will be erased. Your other cases won’t change.</p>
+  <footer><button id="sureNo" autofocus>No, keep playing</button><button id="sureYes" class="main">Yes, restart</button></footer>
 </dialog>
 
 <dialog id="charge">
@@ -415,7 +423,8 @@ $('cases').onclick = () => location.reload(); $('back').onclick = () => { $('sta
 let page = 0; const turn = () => { $('opening').replaceChildren(...C.opening.slice(page * 2, page * 2 + 2).map(t => el('p', { textContent: t }))); $('begin').textContent = (page + 1) * 2 < C.opening.length ? 'Read on' : 'Meet the guests'; }; $('begin').onclick = () => { const box = $('begin').parentNode; if (box.scrollTop + box.clientHeight < box.scrollHeight - 6) return box.scrollBy({ top: box.clientHeight * .6, behavior: calm ? 'auto' : 'smooth' }); box.scrollTop = 0; if (++page * 2 < C.opening.length) { Sound.start(); Sound.page(); turn(); } else $('intro').close(); }; $('intro').addEventListener('close', () => { save.met = true; keep(); Sound.start(); Sound.page(); notes('guests'); });
 $('cardClose').onclick = () => $('card').close(); $('notesClose').onclick = () => { Sound.page(); $('notes').close(); };
 $('book').onclick = () => { Sound.page(); notes(); };
-let sure = false; $('reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Erase everything? Click again'; return; } save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; keep(); location.reload(); }; $('notes').addEventListener('close', () => { sure = false; $('reset').textContent = 'Start this case again'; });
+$('reset').onclick = () => { Sound.page(); $('sure').showModal(); }; $('sureNo').onclick = () => $('sure').close();
+$('sureYes').onclick = () => { save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; keep(); try { sessionStorage.setItem('mansion-restart', C.id); } catch {} location.reload(); };
 addEventListener('pointerdown', () => { if (!$('intro').open) Sound.start(); }, { once: true });
 let tab = 'guests';
 function notes(open = tab) {
@@ -502,6 +511,8 @@ requestAnimationFrame(draw); go('board'); if (!save.met) $('intro').showModal();
     };
     files.append(b);
   }
+  // After a restart, go straight back to the case's first page.
+  try { const id = !window.SHELL && sessionStorage.getItem('mansion-restart'); if (id) { sessionStorage.removeItem('mansion-restart'); files.querySelector(`[data-id="${id}"]`)?.click(); } } catch {}
 }
 </script>
 </body>
