@@ -81,7 +81,7 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
 
 /* How to play, Settings and the main menu's buttons */
 @media (min-width: 901px) { #help .flow { columns: 2; column-gap: 40px; } #help h3 { break-after: avoid; } #help p { break-inside: avoid; } }
-#menu { display: flex; justify-content: center; gap: 10px; margin: -2vh 0 4vh; } #menu button { font-size: 18px; padding: 7px 20px; }
+#menu { display: flex; justify-content: center; gap: 10px; margin: -2vh 0 4vh; } #menu button { flex: 0 0 auto; text-align: center; font-size: 18px; padding: 7px 20px; }
 #help h2, #settings h2, #opened h2 { margin-bottom: 10px; } #help h3 { font: 400 22px "Berkshire Swash", Georgia, serif; margin: 0; } #help p { margin: 2px 0 14px; max-width: 40em; }
 #settings label { display: flex; justify-content: space-between; max-width: 420px; font: 400 22px "Berkshire Swash", Georgia, serif; } #settings p { margin: 6px 0 0; } #settings .incase { margin-top: 26px; }
 #volume { appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: 420px; height: 36px; margin: 2px 0; background: none; cursor: pointer; }
@@ -156,7 +156,7 @@ if (self === top && location.search !== '?play' && location.protocol !== 'file:'
 <section id="shelf">
   <h1>Mansion mystery</h1>
   <p>Search the rooms, trust nobody, and accuse carefully.</p>
-  <nav id="menu"><button id="menuHelp">How to play</button><button id="menuSettings">Settings</button></nav>
+  <nav id="menu"><button id="menuHelp">How to Play</button><button id="menuSettings">Settings</button></nav>
   <div id="files"><p>Opening the house… If this message stays, this viewer is blocking the game. Open the page in Chrome or Safari instead.</p></div>
 </section>
 <header>
@@ -193,14 +193,14 @@ if (self === top && location.search !== '?play' && location.protocol !== 'file:'
 
 <dialog id="notes">
   <div id="tabs" role="tablist">
-    <button role="tab" data-tab="opened">The case</button><button role="tab" data-tab="guests">The guests</button><button role="tab" data-tab="facts">Found so far</button><button role="tab" data-tab="theories">Your theories</button><button role="tab" data-tab="help">How to play</button><button role="tab" data-tab="settings">Settings</button>
+    <button role="tab" data-tab="opened">The case</button><button role="tab" data-tab="guests">The guests</button><button role="tab" data-tab="facts">Found so far</button><button role="tab" data-tab="theories">Your theories</button><button role="tab" data-tab="help">How to Play</button><button role="tab" data-tab="settings">Settings</button>
   </div>
   <div id="opened" role="tabpanel"></div>
   <div id="guests" role="tabpanel"></div>
   <div id="facts" role="tabpanel"></div>
   <div id="theories" role="tabpanel"><p>Click a square to mark it: no, yes, maybe.</p><div id="grids"></div></div>
   <div id="help" role="tabpanel">
-    <h2>How to play</h2>
+    <h2>How to Play</h2>
     <div class="flow">
     <p>Somebody has been murdered. Work out who did it, where, and with what. Each case words its own questions, and some add a bonus.</p>
     <section><h3>Search the rooms</h3><p>Pick any room, in any order. The riddle under the picture names the objects hidden there. Tap one in the picture when you spot it. <span class="touch">Pinch to zoom in on small things, then drag to look around.</span></p></section>
@@ -336,7 +336,7 @@ window.Sound = (() => {
 })();
 </script>
 <script>
-// The two notebook pages that also open from the main menu: How to play, and Settings.
+// The two notebook pages that also open from the main menu: How to Play, and Settings.
 {
   const $ = id => document.getElementById(id), tabs = [...$('tabs').children], shared = ['help', 'settings'];
   const show = tab => { for (const b of tabs) { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.hidden = !shared.includes(b.dataset.tab); $(b.dataset.tab).hidden = !on; } for (const e of document.querySelectorAll('.incase')) e.hidden = true; $('notesClose').textContent = 'Close'; if (!$('notes').open) $('notes').showModal(); $(tab).scrollTop = 0; };
