@@ -53,41 +53,111 @@ button.main { background: var(--wine); color: var(--paper); border: 0; padding: 
 #reveal { width: min(860px, 95vw); } #beat { min-height: 460px; display: grid; grid-template-rows: 1fr auto; padding: 26px 34px 8px; } #beatArt { display: flex; justify-content: center; align-items: center; gap: 18px; } #beatArt img { max-width: 100%; width: 260px; aspect-ratio: 5/4; object-fit: cover; border: 7px solid #fffdf4; box-shadow: 0 8px 20px #0007; animation: rise .5s backwards; } #beatArt img:nth-child(odd) { rotate: -2deg; } #beatArt img:nth-child(even) { rotate: 2deg; animation-delay: .18s; } #beatArt img:nth-child(3) { animation-delay: .36s; } #beatArt img.face { aspect-ratio: 4/5; width: 250px; } #beatText { font-size: 23px; line-height: 1.42; margin: 22px auto 0; max-width: 34em; }
 #verdict { width: min(700px, 94vw); overflow: auto; } #verdict h2, #verdictText { margin: 0 38px; } #verdictText p { margin: 12px 0; } #stamp { font: 400 58px/1 "Berkshire Swash", Georgia, serif; color: var(--wine); border: 5px solid; border-radius: 8px; width: max-content; padding: 6px 26px 12px; margin: 40px auto 26px; rotate: -5deg; animation: stamp .45s cubic-bezier(.3, 1.5, .6, 1) .35s backwards; } #stamp.solved { color: #1d6b46; } @keyframes stamp { from { opacity: 0; scale: 2.6; } }
 table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { font-weight: 400; text-align: left; padding: 0 8px 0 0; white-space: nowrap; } thead th { text-align: center; padding: 0 3px 3px; font-size: 14px; } tbody th { width: 104px; } td { padding: 0; } td button { width: 74px; height: 30px; min-height: 0; padding: 0; border-radius: 0; margin: 0 -1px -1px 0; font-size: 17px; line-height: 1; } td .yes { background: #1d6b46; color: #fff; } td .no { color: var(--wine); } td .maybe { background: #e2b35466; }
-@media (max-width: 900px) { :root { --verse: 210px; } #stage { width: max(100vw, 820px); } header { grid-template-columns: 1fr auto; padding: 6px 10px; } h1 { grid-column: 1; grid-row: 1; font-size: 22px; } #back { grid-row: 1; grid-column: 2; justify-self: end; } nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; } nav button { flex: 1; } nav button, #back { font-size: 15px; padding: 4px 9px; } #verse .poem { grid-template-columns: 1fr; font-size: 16px; line-height: 1.6; } #card[open], #intro[open] { grid-template-columns: 1fr; } #intro img { max-height: 34vh; object-position: 50% 20%; } #card, #intro { overflow: auto; } #tabs { padding: 8px 8px 0; } #tabs button { font-size: 16px; padding: 6px 9px; } #notes > [role=tabpanel] { padding: 16px; } #facts .cols { columns: 1; } .guest { grid-template-columns: 90px 1fr; } .guest img { width: 90px; } #pickWho button { min-width: 40%; } #beat { min-height: 60vh; padding: 18px; } #beatArt img, #beatArt img.face { width: 44%; } #beatText { font-size: 19px; } #stamp { font-size: 42px; } td button { width: 52px; } thead th { font-size: 12px; max-width: 52px; white-space: normal; } tbody th { width: 84px; } }
-@media (max-width: 900px) { #intro > div { min-height: 0; padding: 20px; } #intro #begin { margin-top: 12px; } }
+@media (max-width: 900px) and (min-height: 501px) { :root { --verse: 210px; } #stage { width: max(100vw, 820px); } header { grid-template-columns: 1fr auto; padding: 6px 10px; } h1 { grid-column: 1; grid-row: 1; font-size: 22px; } #back { grid-row: 1; grid-column: 2; justify-self: end; } nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; } nav button { flex: 1; } nav button, #back { font-size: 15px; padding: 4px 9px; } #verse .poem { grid-template-columns: 1fr; font-size: 16px; line-height: 1.6; } #card[open], #intro[open] { grid-template-columns: 1fr; } #intro img { max-height: 34vh; object-position: 50% 20%; } #card, #intro { overflow: auto; } #tabs { padding: 8px 8px 0; } #tabs button { font-size: 16px; padding: 6px 9px; } #notes > [role=tabpanel] { padding: 16px; } #facts .cols { columns: 1; } .guest { grid-template-columns: 90px 1fr; } .guest img { width: 90px; } #pickWho button { min-width: 40%; } #beat { min-height: 60vh; padding: 18px; } #beatArt img, #beatArt img.face { width: 44%; } #beatText { font-size: 19px; } #stamp { font-size: 42px; } td button { width: 52px; } thead th { font-size: 12px; max-width: 52px; white-space: normal; } tbody th { width: 84px; } }
+@media (max-width: 900px) and (min-height: 501px) { #intro > div { min-height: 0; padding: 20px; } #intro #begin { margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 
 #grids { display: flex; flex-wrap: wrap; gap: 14px 40px; } #grids table { table-layout: fixed; width: auto; } #grids thead th { width: 74px; max-width: 74px; white-space: normal; vertical-align: bottom; line-height: 1.1; padding: 0 2px 4px; } #grids thead td, #grids tbody th { width: 112px; }
-@media (max-width: 900px) { #notes #tabs { flex-wrap: wrap; gap: 0; } #tabs button { font-size: 15px; padding: 5px 7px; min-height: 34px; } }
+@media (max-width: 900px) and (min-height: 501px) { #notes #tabs { flex-wrap: wrap; gap: 0; } #tabs button { font-size: 15px; padding: 5px 7px; min-height: 34px; } }
 
 #cases { justify-self: start; grid-column: 1; }
 #shelf { position: fixed; inset: 0; z-index: 9; overflow: auto; background: radial-gradient(ellipse at 50% 35%, #1a4c3c, var(--leather) 45%, var(--deep)); display: flex; flex-direction: column; align-items: center; padding: 7vh 24px 40px; text-align: center; }
-#shelf h1 { font-size: clamp(38px, 6vw, 64px); color: var(--brass); white-space: normal; } #shelf > p { margin: 12px 0 5vh; font-size: 20px; max-width: 34em; }
+#shelf h1 { font-size: clamp(38px, 6vw, 64px); color: var(--brass); white-space: normal; } #shelf > p { margin: 12px 0 5vh; font-size: 20px; max-width: 40em; text-wrap: balance; }
 #files { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px; }
 .file { position: relative; width: min(310px, 84vw); white-space: normal; border: 0; border-radius: 3px 10px 10px 3px; padding: 18px 20px 22px 30px; background: var(--paper); color: var(--ink); box-shadow: inset 12px 0 0 var(--wine), 0 3px 0 #cbbb91, 0 6px 0 #e4d5ae, 0 16px 34px #000a; transition: transform .2s; display: grid; align-content: start; gap: 8px; } .file:hover { background: #f6ecd0; transform: translateY(-6px); } .file:focus-visible { outline-offset: 6px; }
 .file img { width: 100%; aspect-ratio: 5/5.4; object-fit: cover; object-position: 50% 15%; border-radius: 2px; } .file b { font: 400 27px/1.1 "Berkshire Swash", Georgia, serif; } .file span { font-size: 17px; line-height: 1.35; }
 .file em { position: absolute; top: 30px; right: 12px; rotate: 7deg; font: 400 24px/1 "Berkshire Swash", Georgia, serif; border: 3px solid; border-radius: 5px; padding: 4px 12px 7px; background: #efe3c3e0; color: var(--wine); } .file em.solved { color: #1d6b46; } .file em.open { color: #6b4a14; font-size: 19px; }
 #pickExtra p { margin: -4px 0 6px; }
-@media (max-width: 900px) { #cases { grid-column: 2; grid-row: 1; justify-self: end; font-size: 15px; padding: 4px 9px; } #shelf { padding-top: 32px; } }
+@media (max-width: 900px) and (min-height: 501px) { #cases { grid-column: 2; grid-row: 1; justify-self: end; font-size: 15px; padding: 4px 9px; } #shelf { padding-top: 32px; } }
 #pickWho button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; }
 #pickExtra div { display: grid; grid-template-columns: repeat(3, 1fr); } #pickExtra button { min-width: 0; }
 #charge { background-clip: padding-box; } #charge footer { position: sticky; bottom: 0; background: inherit; box-shadow: 0 -10px 14px -12px #0007; margin-top: 12px; padding-top: 14px; }
-@media (max-width: 600px) { #pickExtra div { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { #pickWho div { display: grid; grid-template-columns: repeat(3, 1fr); } #pickWho button { min-width: 0; padding: 6px 4px; font-size: 14px; } #charge footer { padding: 12px 14px 14px; } #charge footer button { flex: 0 1 auto; min-width: 0; padding: 8px 10px; font-size: 16px; white-space: nowrap; } #charge fieldset { margin-left: 16px; margin-right: 16px; } }
+@media (max-width: 600px) and (min-height: 501px) { #pickExtra div { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) and (min-height: 501px) { #pickWho div { display: grid; grid-template-columns: repeat(3, 1fr); } #pickWho button { min-width: 0; padding: 6px 4px; font-size: 14px; } #charge footer { padding: 12px 14px 14px; } #charge footer button { flex: 0 1 auto; min-width: 0; padding: 8px 10px; font-size: 16px; white-space: nowrap; } #charge fieldset { margin-left: 16px; margin-right: 16px; } }
 @media (min-width: 760px) { #files { gap: clamp(20px, 3vw, 44px); } .file { width: clamp(224px, 27vw, 310px); } } @media (min-width: 760px) and (max-width: 1100px) { .file b { font-size: 23px; } .file span { font-size: 16px; } }
 @media (min-width: 601px) { #pickWhere div:has(> :nth-child(7)) { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } #pickWhere div:has(> :nth-child(7)) button { min-width: 0; padding: 8px 3px; font-size: 16px; } }
-@media (max-width: 600px) { #pickWhere div:has(> :nth-child(7)) { display: grid; grid-template-columns: 1fr 1fr; } #pickWhere div:has(> :nth-child(7)) button { min-width: 0; } }
-@media (max-width: 600px) { #notes table { margin-left: -16px; } #notes thead th:first-child { padding-left: 16px; } #notes tbody th { position: sticky; left: -16px; padding-left: 16px; z-index: 1; background: var(--paper); } }
+@media (max-width: 600px) and (min-height: 501px) { #pickWhere div:has(> :nth-child(7)) { display: grid; grid-template-columns: 1fr 1fr; } #pickWhere div:has(> :nth-child(7)) button { min-width: 0; } }
+@media (max-width: 600px) and (min-height: 501px) { #notes table { margin-left: -16px; } #notes thead th:first-child { padding-left: 16px; } #notes tbody th { position: sticky; left: -16px; padding-left: 16px; z-index: 1; background: var(--paper); } }
+
+/* How to play, Settings and the main menu's buttons */
+@media (min-width: 901px) { #help .flow { columns: 2; column-gap: 40px; } #help h3 { break-after: avoid; } #help p { break-inside: avoid; } }
+#menu { display: flex; justify-content: center; gap: 10px; margin: -2vh 0 4vh; } #menu button { font-size: 18px; padding: 7px 20px; }
+#help h2, #settings h2, #opened h2 { margin-bottom: 10px; } #help h3 { font: 400 22px "Berkshire Swash", Georgia, serif; margin: 0; } #help p { margin: 2px 0 14px; max-width: 40em; }
+#settings label { display: flex; justify-content: space-between; max-width: 420px; font: 400 22px "Berkshire Swash", Georgia, serif; } #settings p { margin: 6px 0 0; } #settings .incase { margin-top: 26px; }
+#volume { appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: 420px; height: 36px; margin: 2px 0; background: none; cursor: pointer; }
+#volume::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--wine) var(--at, 100%), #2a1a1033 0); } #volume::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--wine) var(--at, 100%), #2a1a1033 0); }
+#volume::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--brass); border: 3px solid var(--ink); } #volume::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--brass); border: 3px solid var(--ink); } #volume:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.touch { display: none; } @media (pointer: coarse) { p.touch { display: block; } span.touch { display: inline; } }
+#notes footer { justify-content: flex-end; }
+@media (min-width: 901px) and (max-width: 1040px) { #tabs button { padding: 7px 12px; font-size: 19px; } }
+
+/* Upright phones: the outer page only holds the turned frame. #turn is for viewers that don't allow the frame. */
+.shell body { display: block; } .shell body > :not(#frame) { display: none !important; } #frame { position: fixed; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--leather); }
+#turn { display: none; } @media (orientation: portrait) and (max-width: 600px) { html:not(.shell, .upright) #turn { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--leather); font-size: 24px; text-align: center; padding: 24px; } html:not(.shell, .upright) dialog, html:not(.shell, .upright) dialog::backdrop { visibility: hidden; } #turn p { margin: 0; } }
+
+/* Sideways phones: the picture on the left, buttons beside it, the riddle underneath */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --verse: 86px; --side: 112px; } html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; font-size: 15px; line-height: 1.35; }
+  main { grid-area: 1 / 1; } header { grid-area: 1 / 2; } #verse { grid-area: 2 / 1 / 3 / 3; }
+  #stage { width: min(100vw - var(--side), (100dvh - var(--verse)) * 16 / 9); } #scroller { overflow: hidden; touch-action: none; }
+  header { width: calc(100vw - min(100vw - var(--side), (100dvh - var(--verse)) * 16 / 9)); max-width: 190px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; padding: 6px 8px; }
+  h1 { font-size: 18px; } header h1 { white-space: normal; text-align: center; order: -1; margin-bottom: 2px; } h2 { font-size: 23px; } header nav { flex-direction: column; justify-self: auto; gap: 7px; } #sound { display: none; }
+  header button { white-space: normal; font-size: 14.5px; line-height: 1.1; padding: 4px 6px; min-height: 38px; } #back, #cases { justify-self: auto; }
+  #labels button { font-size: 13px; padding: 3px 8px; } #labels button::after { content: ''; position: absolute; inset: -9px -6px; }
+  #verse { padding: 3px 10px; border-top-width: 1px; overflow: hidden; } #verse p { font-size: 17px; line-height: 1.3; } #verse .poem { font-size: clamp(12px, 2.15vw, 16px); line-height: 1.38; column-gap: clamp(14px, 4vw, 44px); }
+  #toast { bottom: calc(var(--verse) + 8px); font-size: 15px; padding: 5px 14px; }
+  dialog { max-height: calc(100dvh - 12px); max-width: calc(100vw - 12px); } dialog button { min-height: 36px; } button.main { padding: 6px 16px; }
+
+  #shelf { padding: 10px 14px 14px; } #shelf h1 { font-size: 30px; } #shelf > p { font-size: 15px; margin: 2px 0 8px; max-width: none; } #menu { margin: 0 0 10px; } #menu button { font-size: 15px; padding: 3px 16px; min-height: 34px; }
+  #files { gap: 12px; flex-wrap: wrap; } .file { width: calc((100vw - 56px) / 3); max-width: 250px; padding: 9px 10px 11px 18px; gap: 4px; box-shadow: inset 8px 0 0 var(--wine), 0 2px 0 #cbbb91, 0 8px 18px #000a; } .file img { aspect-ratio: auto; height: calc(100dvh - 262px); min-height: 58px; max-height: 190px; object-position: 50% 22%; } .file b { font-size: 17px; } .file span { font-size: 13px; line-height: 1.25; } .file em, .file em.open { font-size: 15px; border-width: 2px; padding: 2px 7px 4px; top: 14px; right: 6px; }
+
+  #intro, #card { width: min(760px, 100vw - 12px); height: calc(100dvh - 12px); max-height: 380px; overflow: hidden; } #intro[open] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2.1fr); } #card[open] { grid-template: minmax(0, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr); } #intro img, #card img { min-height: 0; object-position: 50% 25%; } #card img { object-position: center; }
+  #intro > div, #card > div { height: 100%; min-height: 0; overflow: auto; padding: 14px 18px 0; display: flex; flex-direction: column; } #intro h2 { font-size: 24px; } #intro p, #card p { margin: 7px 0; } #card > div > h2 { margin-top: auto; } #card p { font-size: 16px; }
+  #intro #begin, #card #cardClose { position: sticky; bottom: 0; margin: auto 0 0; align-self: flex-start; flex: none; box-shadow: 0 0 0 10px var(--paper); margin-bottom: 14px; bottom: 14px; } #card #cardClose { margin-top: 10px; margin-bottom: auto; }
+
+  #notes { width: calc(100vw - 12px); height: calc(100dvh - 12px); } #notes[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; } #notes > [role=tabpanel] { grid-area: 2 / 1 / 3 / 3; padding: 12px 18px 18px; }
+  #tabs { grid-area: 1 / 1; padding: 5px 0 0 6px; gap: 0; overflow-x: auto; scrollbar-width: none; } #tabs button { font-size: clamp(13px, 2.3vw, 17px); padding: 5px clamp(5px, 1.1vw, 13px); min-height: 38px; } #notes footer { grid-area: 1 / 2; padding: 5px 6px; background: #2a1a1012; border-bottom: 1px solid #2a1a1033; } #notes footer button { font-size: 0; min-height: 34px; padding: 4px 12px; } #notes footer button::after { content: 'Close'; font-size: 15px; }
+  #opened { font-size: 16px; } .guest { grid-template-columns: 84px 1fr; gap: 14px; margin-bottom: 14px; } .guest img { width: 76px; } .guest h3, #facts h3, #help h3, #settings label { font-size: 18px; } #facts .cols { column-gap: 20px; } #facts .row { font-size: 14px; grid-template-columns: 48px 1fr; gap: 8px; } #facts .row img { width: 48px; height: 40px; } #help .flow { columns: 2; column-gap: 26px; } #help h3 { break-after: avoid; } #help p { break-inside: avoid; margin-bottom: 9px; } #settings .incase { margin-top: 14px; }
+  #grids thead th { width: 54px; max-width: 54px; font-size: 11.5px; } #grids thead td, #grids tbody th { width: 92px; font-size: 14px; } td button { width: 54px; height: 32px; }
+
+  #charge { width: calc(100vw - 12px); max-width: 860px; } #charge > h2 { margin: 10px 18px 0; } #charge > p { margin: 0 18px; } fieldset, #charge fieldset { margin: 8px 18px 0; } legend { font-size: 17px; padding-bottom: 3px; } fieldset div { gap: 6px; } fieldset button { min-width: 78px; font-size: 14px; line-height: 1.15; padding: 4px 6px; } #pickWho div { display: flex; } #pickWho button { padding: 5px; gap: 3px; min-width: 0; } #pickWho img { width: min(100%, 74px); margin: 0; } #charge #chargeLine { font-size: 16px; min-height: 0; margin-top: 8px; } #charge footer { padding: 7px 18px 8px; margin-top: 6px; } #pickWhere div:has(> :nth-child(7)) button { font-size: 13px; padding: 4px 2px; }
+  #reveal { width: calc(100vw - 12px); max-width: 860px; overflow: auto; } #beat { min-height: calc(100dvh - 72px); grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: center; padding: 12px 18px 0; } #beatArt { flex-wrap: wrap; gap: 8px; } #beatArt img { width: 46%; border-width: 4px; } #beatArt img:only-child { width: 88%; } #beatArt img.face, #beatArt img.face:only-child { width: 46%; } #beatText { font-size: 17px; line-height: 1.36; margin: 0; } #reveal footer, #verdict footer { position: sticky; bottom: 0; background: var(--paper); padding: 6px 18px 8px; }
+  #verdict { width: min(700px, 100vw - 12px); } #stamp { font-size: 32px; border-width: 3px; padding: 3px 16px 7px; margin: 12px auto 10px; } #verdict h2, #verdictText { margin: 0 22px; } #verdictText p { margin: 6px 0; }
+}
+@media (max-height: 500px) and (orientation: landscape) { :root { --verse: 74px; } :root:not(:has(#stage.search)) { --verse: 40px; } }
+@media (pointer: coarse) { button:focus-visible { outline: none; } }
+/* Sideways Safari with its tab strip showing: barely 285px tall */
+@media (max-height: 335px) and (orientation: landscape) {
+  #shelf h1 { font-size: 26px; } #shelf > p { margin: 0 0 6px; } #menu { margin-bottom: 8px; }
+  .file { grid-template: auto 1fr / 38% minmax(0, 1fr); column-gap: 9px; text-align: left; } .file img { grid-row: 1 / 3; height: 122px; min-height: 0; object-position: 50% 15%; } .file b { font-size: 16px; } .file span { font-size: 12.5px; } .file em, .file em.open { top: auto; bottom: 13px; right: auto; left: 22px; font-size: 14px; }
+  #intro[open] { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } #intro > div { padding: 9px 16px 0; } #intro h2 { font-size: 20px; } #intro p { font-size: 14px; line-height: 1.28; margin: 4px 0; } #intro #begin { margin-bottom: 9px; bottom: 9px; min-height: 32px; padding: 3px 16px; box-shadow: 0 0 0 6px var(--paper); }
+  header { gap: 5px; padding: 3px 8px; } header nav { gap: 5px; } header h1 { font-size: 16px; } header button { min-height: 33px; padding: 2px 6px; font-size: 14px; }
+}
+@media (max-height: 500px) and (orientation: landscape) { html, body { touch-action: pan-x pan-y; } } .shell, .shell body { touch-action: none; }
 </style>
 </head>
 <body>
+<script>
+// Phones always get the game sideways. Safari can't lock the screen's direction, so an upright phone shows the game turned in a frame.
+if (self === top && location.search !== '?play' && location.protocol !== 'file:' && navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 600) {
+  window.SHELL = true; document.documentElement.className = 'shell';
+  const f = document.createElement('iframe'); f.id = 'frame'; f.title = 'Mansion mystery'; f.allow = 'autoplay'; f.src = location.pathname + '?play'; document.body.append(f);
+  const fit = () => { const w = innerWidth, h = innerHeight, up = h > w; f.style.width = Math.max(w, h) + 'px'; f.style.height = Math.min(w, h) + 'px'; f.style.transform = up ? `translateX(${w}px) rotate(90deg)` : 'none'; };
+  // Safari keeps its page zoom through a reload, which would leave the game cut off. The picture has its own zoom instead.
+  const still = d => d.addEventListener('gesturestart', e => e.preventDefault()); still(document); f.onload = () => still(f.contentDocument);
+  fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale === 1) fit(); });
+}
+</script>
+<div id="turn"><p>Turn your phone sideways to play.</p><button onclick="document.documentElement.classList.add('upright')">Play upright anyway</button></div>
 <section id="shelf">
   <h1>Mansion mystery</h1>
   <p>Search the rooms, trust nobody, and accuse carefully. You only get to do it once per case.</p>
+  <nav id="menu"><button id="menuHelp">How to play</button><button id="menuSettings">Settings</button></nav>
   <div id="files"><p>Opening the house… If this message stays, this viewer is blocking the game. Open the page in Chrome or Safari instead.</p></div>
 </section>
 <header>
-  <button id="cases">All cases</button>
+  <button id="cases">Main menu</button>
   <button id="back" hidden>Back to the mansion</button>
   <h1 id="place">The mansion</h1>
   <nav>
@@ -120,13 +190,41 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
 
 <dialog id="notes">
   <div id="tabs" role="tablist">
-    <button role="tab" data-tab="opened">The case</button><button role="tab" data-tab="guests">The guests</button><button role="tab" data-tab="facts">Found so far</button><button role="tab" data-tab="theories">Your theories</button>
+    <button role="tab" data-tab="opened">The case</button><button role="tab" data-tab="guests">The guests</button><button role="tab" data-tab="facts">Found so far</button><button role="tab" data-tab="theories">Your theories</button><button role="tab" data-tab="help">How to play</button><button role="tab" data-tab="settings">Settings</button>
   </div>
   <div id="opened" role="tabpanel"></div>
   <div id="guests" role="tabpanel"></div>
   <div id="facts" role="tabpanel"></div>
   <div id="theories" role="tabpanel"><p>Click a square to mark it: no, yes, maybe.</p><div id="grids"></div></div>
-  <footer><button id="reset">Start again</button><button id="notesClose" class="main" autofocus>Close notebook</button></footer>
+  <div id="help" role="tabpanel">
+    <h2>How to play</h2>
+    <div class="flow">
+    <p>Somebody has been murdered. Work out who did it, where, and with what. Each case words its own questions, and some add a bonus.</p>
+    <h3>Search the rooms</h3>
+    <p>Pick any room, in any order. The riddle under the picture names the objects hidden there. Tap one in the picture when you spot it. <span class="touch">Pinch to zoom in on small things, then drag to look around.</span></p>
+    <h3>Read what you find</h3>
+    <p>Every object tells you a fact. Some are clues and some only look like clues. They’re all kept in the notebook, under “Found so far”.</p>
+    <h3>Question the guests</h3>
+    <p>“The guests” has everyone’s statement. Compare what they say with what you’ve found.</p>
+    <h3>Keep track</h3>
+    <p>In “Your theories”, tap a square to mark it no ✕, yes ✓ or maybe ?. The game never tells you whether a mark is right.</p>
+    <h3>Get unstuck</h3>
+    <p>In a room, Hint lights up the area around something you haven’t found. Hints are unlimited, but using them lowers your final rank.</p>
+    <h3>Accuse once</h3>
+    <p>Choose Accuse when you’re sure. You don’t have to find everything first, but you only get one accusation per case.</p>
+    <h3>Stop any time</h3>
+    <p>Your progress saves by itself in this browser, on this device.</p>
+    </div>
+  </div>
+  <div id="settings" role="tabpanel">
+    <h2>Settings</h2>
+    <label for="volume">Sound <output id="volumeNow" for="volume"></output></label>
+    <input id="volume" type="range" min="0" max="100" step="5">
+    <p class="touch">No sound? Check that your phone isn’t on silent.</p>
+    <div class="incase"><button id="toMenu">Back to main menu</button><p>Your progress in this case is saved.</p></div>
+    <div class="incase"><button id="reset">Start this case again</button><p>This erases everything you’ve found and marked in this case.</p></div>
+  </div>
+  <footer><button id="notesClose" class="main" autofocus>Close notebook</button></footer>
 </dialog>
 
 <dialog id="charge">
@@ -154,12 +252,14 @@ table { border-collapse: collapse; margin-bottom: 14px; font-size: 15px; } th { 
 <script>
 // All sound is synthesised here, so there are no audio files to load yet.
 window.Sound = (() => {
-  let ac, master, wet, bed, timers = [], on = true, scene = null;
+  let ac, master, wet, bed, timers = [], on = true, level = 100, scene = null;
+  try { ({ on = true, level = 100 } = JSON.parse(localStorage.getItem('mansion-sound')) ?? {}); } catch {}
+  const loud = () => on ? .9 * (level / 100) ** 1.6 : 0, remember = () => { if (ac) master.gain.setTargetAtTime(loud(), ac.currentTime, .05); try { localStorage.setItem('mansion-sound', JSON.stringify({ on, level })); } catch {} };
   const R = (a, b) => a + Math.random() * (b - a);
   function start() {
     if (ac) { ac.resume(); return; }
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    master = ac.createGain(); master.gain.value = on ? .9 : 0;
+    master = ac.createGain(); master.gain.value = loud();
     const lim = ac.createDynamicsCompressor(); master.connect(lim).connect(ac.destination);
     const n = ac.sampleRate * 2.6, ir = ac.createBuffer(2, n, ac.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2; }
@@ -225,14 +325,31 @@ window.Sound = (() => {
     finale: safe(() => { [440, 523.3, 659.3, 880, 1046.5, 1318.5, 1760].forEach((f, i) => celesta(f, i * .13, .11, -.5 + i * .16)); [220, 329.6, 440, 554.4].forEach(f => tone(f, 1, 3.5, .06, 'triangle', { attack: .3 })); }),
     gavel: safe(() => { for (const t of [0, .42]) { tone(120, t, .3, .6, 'triangle', { to: 60 }); hiss(t, .07, .6, 600, 1); } }),
     stamp: safe(() => { tone(90, .38, .3, .6, 'sine', { to: 45 }); hiss(.38, .09, .5, 700, .8); }),
-    toggle() { on = !on; if (ac) master.gain.setTargetAtTime(on ? .9 : 0, ac.currentTime, .05); return on; },
+    toggle() { if (on && level) on = false; else { on = true; level ||= 100; } remember(); return on; },
+    // 0 to 100. With no number it only reports.
+    level(v) { if (v !== undefined) { level = v; on = v > 0; remember(); } return on ? level : 0; },
     get state() { return ac?.state; },
   };
   return api;
 })();
 </script>
 <script>
+// The two notebook pages that also open from the main menu: How to play, and Settings.
+{
+  const $ = id => document.getElementById(id), tabs = [...$('tabs').children], shared = ['help', 'settings'];
+  const show = tab => { for (const b of tabs) { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.hidden = !shared.includes(b.dataset.tab); $(b.dataset.tab).hidden = !on; } for (const e of document.querySelectorAll('.incase')) e.hidden = true; $('notesClose').textContent = 'Close'; if (!$('notes').open) $('notes').showModal(); $(tab).scrollTop = 0; };
+  $('menuHelp').onclick = () => show('help'); $('menuSettings').onclick = () => show('settings');
+  $('tabs').onclick = e => { if (e.target.dataset.tab) show(e.target.dataset.tab); }; $('notesClose').onclick = () => $('notes').close();
+  const paint = () => { const v = Sound.level(); $('volume').value = v; $('volumeNow').textContent = v ? v + '%' : 'off'; $('volume').style.setProperty('--at', v + '%'); $('sound').textContent = v ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', v > 0); };
+  $('volume').oninput = e => { Sound.start(); Sound.level(+e.target.value); paint(); }; $('volume').onchange = () => Sound.tick();
+  $('sound').onclick = () => { Sound.toggle(); paint(); }; $('toMenu').onclick = () => location.reload(); paint();
+  // The game takes the notebook over once a case is open.
+  window.openBook = () => { for (const b of tabs) b.hidden = false; for (const e of document.querySelectorAll('.incase')) e.hidden = false; $('notesClose').textContent = 'Close notebook'; };
+}
+</script>
+<script>
 window.startGame = () => {
+openBook();
 const $ = id => document.getElementById(id), C = window.CASE, KEY = 'mansion-' + C.id, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
@@ -243,6 +360,7 @@ const the = n => 'the ' + n[0].toLowerCase() + n.slice(1), face = id => file(`pe
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const summer = C.season === 'summer', storm = C.season === 'autumn'; Sound.season = C.season;
 const ASK = { who: 'Who did it?', where: 'In which room?', how: 'With what?', line: '{who}, in the {where}, with {how}', ...C.ask }, accuseLine = p => ASK.line.replace('{who}', person(p.who).name).replace('{where}', C.rooms[p.where]).replace('{how}', the(weapon(p.how).name));
+const twoUp = matchMedia('(min-width: 901px), (max-height: 500px) and (orientation: landscape)');
 let view = null, busy = false, misses = [], glow = null, sparks = [], flakes = [];
 
 // Hit areas come from a mask drawn by the same scene as the picture.
@@ -255,7 +373,7 @@ const say = t => { const e = $('toast'); e.textContent = t; e.classList.add('sho
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = no; i.src = src; });
 
 async function go(name) {
-  const S = name === 'board' ? C.board : C.scenes[name]; if (busy) return; busy = true; const art = $('art'); clearLift(); $('labels').replaceChildren(); glow = null; sparks = [];
+  const S = name === 'board' ? C.board : C.scenes[name]; if (busy) return; busy = true; const art = $('art'); clearLift(); zoomTo(1, 0, 0); $('labels').replaceChildren(); glow = null; sparks = [];
   if (view) say.t = setTimeout(() => say('Opening the door…'), 1200); const ready = load(file(S.art));
   if (view) { if (name !== 'board') { const b = mask('board').box[name]; art.style.transformOrigin = `${b.cx * 100}% ${b.cy * 100}%`; art.style.transform = 'scale(3.2)'; } art.style.opacity = 0; await wait(calm ? 0 : 620); }
   try { await ready; } catch { clearTimeout(say.t); $('verse').textContent = 'A picture didn’t load. Reload the page to try again.'; busy = false; return; }
@@ -270,7 +388,7 @@ function clearLift() { lit = null; const l = $('lift'); l.getContext('2d').clear
 
 function verse() {
   const v = $('verse'); v.replaceChildren(); $('count').textContent = total() || ''; if (typeof view.verse === 'string') { const p = document.createElement('p'); p.textContent = view.verse; v.append(p); return; }
-  const d = document.createElement('div'); d.className = 'poem'; const L = view.verse, half = L.length / 2, wide = innerWidth > 900, order = wide ? L.flatMap((_, i) => i < half ? [L[i], L[i + half]] : []) : L;
+  const d = document.createElement('div'); d.className = 'poem'; const L = view.verse, half = L.length / 2, wide = twoUp.matches, order = wide ? L.flatMap((_, i) => i < half ? [L[i], L[i + half]] : []) : L;
   for (const line of order) { const s = document.createElement('span'); for (const part of line.split(/(\{.*?\})/)) if (part[0] === '{') { const [id, t] = part.slice(1, -1).split('|'), b = document.createElement('button'), got = save.found[view.id]?.includes(id); b.textContent = t; b.dataset.id = id; b.className = got ? 'got' : ''; b.tabIndex = got ? 0 : -1; b.onclick = () => { if (save.found[view.id]?.includes(id)) { Sound.page(); card(id); } }; s.append(b); } else s.append(part); d.append(s); } v.append(d);
 }
 function card(id) { const { name: n, fact: f } = view.things[id]; $('cardArt').src = close(id); $('cardArt').alt = n; $('cardName').textContent = n; $('cardFact').textContent = f; $('cardClose').textContent = 'Keep searching'; $('card').showModal(); }
@@ -278,11 +396,19 @@ function show(n, f, id) { $('cardArt').src = close(id); $('cardArt').alt = n; $(
 
 async function find(id) {
   busy = true; (save.found[view.id] ??= []).push(id); keep(); glow = null; Sound.found(view.things[id].sound); const k = cutout(id), r = $('stage').getBoundingClientRect(), c = k.c; c.className = 'fly'; const w = k.w * r.width, h = k.h * r.height, x = r.left + k.x * r.width, y = r.top + k.y * r.height; Object.assign(c.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); document.body.append(c); burst(k.x + k.w / 2, k.y + k.h / 2);
-  if (!calm) { const s = Math.min(3, 230 / Math.max(w, h)), t = document.querySelector(`#verse [data-id=${id}]`).getBoundingClientRect(), dx = Math.min(Math.max(0, 120 - (x + w / 2 - w * s / 2)), 200), dy = t.top + t.height / 2 - (y + h / 2), tx = t.left + t.width / 2 - (x + w / 2); await c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,-20px) scale(${s}) rotate(-5deg)`, offset: .3, easing: 'ease-out' }, { transform: `translate(${dx}px,-26px) scale(${s}) rotate(5deg)`, offset: .62, easing: 'ease-in', opacity: 1 }, { transform: `translate(${tx}px,${dy}px) scale(.25)`, opacity: .2 }], { duration: 1500, fill: 'forwards' }).finished; }
+  if (!calm) { const s = Math.min(3, Math.min(230, r.height * .6) / Math.max(w, h)), t = document.querySelector(`#verse [data-id=${id}]`).getBoundingClientRect(), dx = Math.min(Math.max(0, 120 - (x + w / 2 - w * s / 2)), 200), dy = t.top + t.height / 2 - (y + h / 2), tx = t.left + t.width / 2 - (x + w / 2); await c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,-20px) scale(${s}) rotate(-5deg)`, offset: .3, easing: 'ease-out' }, { transform: `translate(${dx}px,-26px) scale(${s}) rotate(5deg)`, offset: .62, easing: 'ease-in', opacity: 1 }, { transform: `translate(${tx}px,${dy}px) scale(.25)`, opacity: .2 }], { duration: 1500, fill: 'forwards' }).finished; }
   c.remove(); verse(); busy = false; card(id);
 }
 const done = () => Object.keys(view.things ?? {}).length === save.found[view?.id]?.length;
+// On phones, pinching zooms the picture alone, so the riddle and buttons stay put. One finger then drags it around.
+const phone = matchMedia('(max-height: 500px) and (orientation: landscape)'), zoom = { s: 1, x: 0, y: 0 }; let held = null, dragged = 0;
+function zoomTo(s, x, y) { const w = $('stage').offsetWidth, h = $('stage').offsetHeight; Object.assign(zoom, { s, x: Math.min(0, Math.max(w * (1 - s), x)), y: Math.min(0, Math.max(h * (1 - s), y)) }); $('stage').style.transformOrigin = '0 0'; $('stage').style.transform = s > 1 ? `translate(${zoom.x}px,${zoom.y}px) scale(${s})` : ''; }
+const grip = e => { const r = $('scroller').getBoundingClientRect(), [a, b = a] = [...e.touches].map(t => ({ x: t.clientX - r.left, y: t.clientY - r.top })); return { n: e.touches.length, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
+$('scroller').addEventListener('touchstart', e => { if (!phone.matches) return; if (e.touches.length === 1) dragged = 0; held = grip(e); }, { passive: true });
+$('scroller').addEventListener('touchmove', e => { if (!phone.matches || !held || busy || view?.id === 'board') return; e.preventDefault(); const g = grip(e); if (g.n !== held.n) { held = g; return; } dragged += Math.hypot(g.x - held.x, g.y - held.y) + (g.n > 1 ? 20 : 0); const s = g.n > 1 && held.d ? Math.min(4, Math.max(1, zoom.s * g.d / held.d)) : zoom.s; zoomTo(s, g.x - (held.x - zoom.x) * s / zoom.s, g.y - (held.y - zoom.y) * s / zoom.s); held = g; }, { passive: false });
+$('scroller').addEventListener('touchend', e => { held = e.touches.length ? grip(e) : null; }); phone.addEventListener('change', () => zoomTo(1, 0, 0));
 $('stage').addEventListener('click', e => {
+  if (dragged > 10) { dragged = 0; return; }
   if (busy || !view || $('stage').classList.contains('pause')) return; const id = hit(e, view.id === 'board' ? 0 : 9); if (view.id === 'board') { if (id && e.target.closest('#labels button') === null) enter(id); return; }
   if (id && !save.found[view.id]?.includes(id)) return find(id); if (id) { Sound.page(); return card(id); }
   Sound.miss(); const now = Date.now(); misses = misses.filter(t => now - t < 3000).concat(now); if (misses.length > 4) { misses = []; $('stage').classList.add('pause'); say('Slow down and look closely.'); setTimeout(() => $('stage').classList.remove('pause'), 2200); }
@@ -292,11 +418,10 @@ $('stage').addEventListener('pointerleave', () => { if (view?.id === 'board') cl
 $('card').addEventListener('close', () => { if (view.id !== 'board' && done() && !save[view.id + 'Done']) { save[view.id + 'Done'] = true; keep(); Sound.finale(); for (let i = 0; i < 7; i++) setTimeout(() => burst(.1 + i * .133, .3 + Math.random() * .4), i * 130); say('You’ve found everything in the riddle.'); } });
 $('hint').onclick = () => { const left = Object.keys(view.things).filter(i => !save.found[view.id]?.includes(i)); if (!left.length) return say('There’s nothing left to find in here.'); const id = left[Math.random() * left.length | 0], b = mask(view.mask).box[id]; save.hints++; keep(); Sound.hint(); glow = { x: b.cx + (Math.random() - .5) * .1, y: b.cy + (Math.random() - .5) * .13, t: performance.now() }; };
 $('cases').onclick = () => location.reload(); $('back').onclick = () => { $('stage').style.cursor = ''; Sound.door(); go('board'); };
-$('sound').onclick = e => { const on = Sound.toggle(); e.target.textContent = on ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', on); };
-let page = 0; const turn = () => { $('opening').replaceChildren(...C.opening.slice(page * 2, page * 2 + 2).map(t => el('p', { textContent: t }))); $('begin').textContent = (page + 1) * 2 < C.opening.length ? 'Read on' : 'Meet the guests'; }; $('begin').onclick = () => { if (++page * 2 < C.opening.length) { Sound.start(); Sound.page(); turn(); } else $('intro').close(); }; $('intro').addEventListener('close', () => { save.met = true; keep(); Sound.start(); Sound.page(); notes('guests'); });
+let page = 0; const turn = () => { $('opening').replaceChildren(...C.opening.slice(page * 2, page * 2 + 2).map(t => el('p', { textContent: t }))); $('begin').textContent = (page + 1) * 2 < C.opening.length ? 'Read on' : 'Meet the guests'; }; $('begin').onclick = () => { const box = $('begin').parentNode; if (box.scrollTop + box.clientHeight < box.scrollHeight - 6) return box.scrollBy({ top: box.clientHeight * .6, behavior: calm ? 'auto' : 'smooth' }); box.scrollTop = 0; if (++page * 2 < C.opening.length) { Sound.start(); Sound.page(); turn(); } else $('intro').close(); }; $('intro').addEventListener('close', () => { save.met = true; keep(); Sound.start(); Sound.page(); notes('guests'); });
 $('cardClose').onclick = () => $('card').close(); $('notesClose').onclick = () => { Sound.page(); $('notes').close(); };
 $('book').onclick = () => { Sound.page(); notes(); };
-let sure = false; $('reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Erase everything? Click again'; return; } save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; keep(); location.reload(); }; $('notes').addEventListener('close', () => { sure = false; $('reset').textContent = 'Start again'; });
+let sure = false; $('reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Erase everything? Click again'; return; } save = { found: {}, marks: {}, hints: 0, met: false, verdict: null }; keep(); location.reload(); }; $('notes').addEventListener('close', () => { sure = false; $('reset').textContent = 'Start this case again'; });
 addEventListener('pointerdown', () => { if (!$('intro').open) Sound.start(); }, { once: true });
 let tab = 'guests';
 function notes(open = tab) {
@@ -362,7 +487,7 @@ let last = 0; const fx = $('fx'), g = fx.getContext('2d'); function draw(t) {
     sparks = sparks.filter(s => (s.l -= dt * .95) > 0); for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += .25 * dt; g.fillStyle = `rgba(255,${200 + 50 * s.l | 0},${120 + 100 * s.l | 0},${s.l})`; const x = s.x * w, y = s.y * h, r = s.r * (.5 + s.l); g.beginPath(); g.moveTo(x, y - r * 2); g.quadraticCurveTo(x, y, x + r * 2, y); g.quadraticCurveTo(x, y, x, y + r * 2); g.quadraticCurveTo(x, y, x - r * 2, y); g.quadraticCurveTo(x, y, x, y - r * 2); g.fill(); }
   } requestAnimationFrame(draw);
 }
-let wasWide = innerWidth > 900; addEventListener('resize', () => { if (view && wasWide !== innerWidth > 900) { wasWide = !wasWide; verse(); } });
+twoUp.addEventListener('change', () => { if (view) verse(); });
 $('caseTitle').textContent = C.title; $('victimArt').src = face('victim'); $('victimArt').alt = C.victim.name; turn();
 requestAnimationFrame(draw); go('board'); if (!save.met) $('intro').showModal();
 };
@@ -371,7 +496,7 @@ requestAnimationFrame(draw); go('board'); if (!save.met) $('intro').showModal();
 // The shelf of case files. Each case's text and pictures stay unread until its file is opened.
 {
   const files = document.getElementById('files'); files.replaceChildren();
-  for (const c of window.CASES) {
+  for (const c of window.SHELL ? [] : window.CASES) {
     let s = null; try { s = JSON.parse(localStorage.getItem('mansion-' + c.id)); } catch {}
     const b = document.createElement('button'), i = document.createElement('img'), t = document.createElement('b'), d = document.createElement('span'); b.className = 'file'; b.dataset.id = c.id; i.src = c.cover; i.alt = ''; t.textContent = c.title; d.textContent = c.tagline; b.append(i, t, d);
     const n = s ? Object.values(s.found ?? {}).flat().length : 0, state = s?.verdict ? (s.verdict.right ? 'Solved' : 'Unsolved') : n || s?.met ? 'Opened' : ''; if (state) { const e = document.createElement('em'); e.textContent = state; e.className = { Solved: 'solved', Opened: 'open' }[state] ?? ''; b.append(e); }
